@@ -1,66 +1,60 @@
 import { motion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
+import { useState } from 'react';
 
 export const AIInsights = () => {
+  const [query, setQuery] = useState('Why did revenue change this month?');
+  const [answer, setAnswer] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  const handleAsk = () => {
+    setLoading(true);
+    setAnswer(null);
+    setTimeout(() => {
+      setAnswer('Revenue increased during the selected period, primarily driven by Enterprise segment growth and higher conversion in Q2. Top segment: Enterprise (+24%).');
+      setLoading(false);
+    }, 600);
+  };
+
   return (
-    <section id="ai-insights" className="py-20 lg:py-28">
+    <section id="ai-insights" className="section-lg">
       <div className="container">
-        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="min-w-0"
-          >
-            <h2 className="max-w-[480px] text-[2.1rem] font-bold leading-[1.04] tracking-[-0.05em] text-slate-100 sm:text-[2.6rem] lg:text-[3rem]">
-              Ask better questions. Get clearer answers.
-            </h2>
-            <p className="mt-4 max-w-[440px] text-base leading-relaxed text-slate-400">
-              NEXORA helps turn complex analytics into explanations your team can understand.
-            </p>
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-16">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
+            <h2 className="text-[2rem] font-bold leading-[1.02] text-slate-100">Ask your data anything.</h2>
+            <p className="mt-4 text-lg text-slate-400 max-w-[560px]">Explore trends, compare performance, and understand what changed without digging through disconnected dashboards.</p>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="min-w-0 overflow-hidden rounded-[28px] border border-white/[0.06] bg-[#0D1118] p-4 sm:p-5"
-          >
-            <div className="mb-5 flex h-28 items-end gap-1.5">
-              {[40, 65, 45, 80, 55, 90, 70].map((height, i) => (
-                <div key={i} className="relative min-w-0 flex-1 rounded-sm bg-[#111722]">
-                  <div
-                    className="absolute inset-x-0 bottom-0 rounded-sm bg-indigo-500/70"
-                    style={{ height: `${height}%` }}
-                  />
-                </div>
-              ))}
+          <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.12 }} className="rounded-xl border border-white/6 bg-[#0D1118] p-4">
+            <div className="mb-3 flex items-center gap-3">
+              <div className="flex h-7 w-7 items-center justify-center rounded-md border border-indigo-500/12 bg-indigo-500/8">
+                <Sparkles className="h-4 w-4 text-[#4F46E5]" />
+              </div>
+              <div>
+                <div className="text-xs font-medium text-slate-300">AI Query</div>
+                <div className="text-sm text-slate-400">Try asking a question about your data</div>
+              </div>
             </div>
 
-            <div className="rounded-xl border border-white/5 bg-[#111722] p-4">
-              <div className="mb-3 flex items-center gap-2">
-                <div className="flex h-6 w-6 items-center justify-center rounded-md border border-indigo-500/20 bg-indigo-500/10">
-                  <Sparkles className="h-3 w-3 text-indigo-400" />
-                </div>
-                <span className="text-xs font-medium text-slate-300">AI Analysis</span>
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" aria-label="Active" />
+            <div className="mt-3">
+              <textarea value={query} onChange={(e) => setQuery(e.target.value)} className="w-full rounded-md border border-white/6 bg-[#111722] p-3 text-sm text-slate-100" rows={3} />
+              <div className="mt-3 flex items-center gap-3">
+                <button onClick={handleAsk} disabled={loading} className="rounded-md bg-[#4F46E5] px-4 py-2 text-sm font-semibold text-white">{loading? 'Thinking…' : 'Ask'}</button>
+                <button onClick={() => { setQuery('Why did revenue change this month?'); setAnswer(null); }} className="rounded-md bg-white/[0.03] px-3 py-2 text-sm text-slate-100">Reset</button>
               </div>
 
-              <div className="space-y-3">
-                <div className="rounded-lg border border-white/5 bg-white/[0.03] p-3">
-                  <p className="text-sm text-slate-300">Why did revenue change this month?</p>
-                </div>
-                <div className="border-l-2 border-indigo-500/30 pl-3 text-sm leading-relaxed text-slate-400">
-                  Revenue increased during the selected period, with the strongest contribution coming from the highlighted segments.
-                </div>
-              </div>
-
-              <div className="mt-4 flex items-center justify-between rounded-lg border border-indigo-500/10 bg-indigo-500/[0.05] p-3">
-                <span className="text-sm text-slate-300">Top Segment: Enterprise</span>
-                <span className="text-sm font-semibold text-indigo-400">+24%</span>
-              </div>
+              <motion.div initial={{ opacity: 0, height: 0 }} animate={answer ? { opacity: 1, height: 'auto' } : { opacity: 0, height: 0 }} transition={{ duration: 0.28 }} className="mt-4 overflow-hidden">
+                {answer && (
+                  <div className="rounded-md border border-white/5 bg-[#0D1118] p-3 text-sm text-slate-300">
+                    <strong className="block mb-1">Answer (demo)</strong>
+                    <div className="mb-2">{answer}</div>
+                    <div className="flex items-center justify-between rounded-md bg-[#111722] p-3 text-sm">
+                      <div className="text-slate-300">Top Segment: Enterprise</div>
+                      <div className="text-emerald-400 font-semibold">+24%</div>
+                    </div>
+                  </div>
+                )}
+              </motion.div>
             </div>
           </motion.div>
         </div>

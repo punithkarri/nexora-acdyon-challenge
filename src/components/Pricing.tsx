@@ -11,12 +11,11 @@ export default function Pricing() {
           transition={{ duration: 0.45 }}
           className="mx-auto max-w-[880px] text-center"
         >
-          <h2 className="text-2xl font-bold tracking-[-0.02em] text-slate-100 sm:text-3xl lg:text-4xl">
-            Designed for teams that want clearer answers from their data.
-          </h2>
-          <p className="mt-4 text-base text-slate-400">
-            NEXORA is a demo product. If you’d like to explore a deployed workspace, use the demo or contact the project owner for access.
-          </p>
+          <h2 className="text-[2rem] font-bold text-slate-100">Explore NEXORA</h2>
+          <p className="mt-4 text-lg text-slate-400">Experience the product concept. This project is a demo — it does not represent an actual subscription or pricing plan.</p>
+          <div className="mt-6">
+            <a href="#product" className="inline-flex items-center gap-2 rounded-md bg-[#4F46E5] px-5 py-3 text-sm font-semibold text-white">Explore the Product</a>
+          </div>
         </motion.div>
       </div>
     </section>

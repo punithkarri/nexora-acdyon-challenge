@@ -1,5 +1,6 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import ProductDashboard from './components/ProductDashboard';
 import { FeatureSection } from './components/FeatureSection';
 import { AIInsights } from './components/AIInsights';
 import HowItWorks from './components/HowItWorks';
@@ -18,6 +19,22 @@ function App() {
 
       <main className="overflow-hidden">
         <Hero />
+
+        <section id="product" className="section-xxl">
+          <div className="container">
+            <div className="mx-auto max-w-[1160px]">
+              <div className="mb-6 text-center">
+                <span className="text-xs font-medium tracking-wider text-slate-400">THE WORKSPACE</span>
+                <h2 className="mt-3 text-[2.6rem] font-bold text-slate-100">Everything your team needs to understand performance.</h2>
+              </div>
+
+              <div className="rounded-[20px] border border-white/6 bg-[#0D1118]/80 p-4">
+                <ProductDashboard />
+              </div>
+            </div>
+          </div>
+        </section>
+
         <FeatureSection />
         <AIInsights />
         <HowItWorks />

@@ -3,34 +3,38 @@ import { howItWorksSteps } from '../data/siteData';
 
 export default function HowItWorks() {
   return (
-    <section id="how-it-works" className="py-20 lg:py-28">
+    <section id="how-it-works" className="section-lg">
       <div className="container">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-14 text-center text-[2.1rem] font-bold tracking-[-0.05em] text-slate-100 sm:text-[2.5rem] lg:mb-16 lg:text-[3rem]"
-        >
+        <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.6 }} className="mb-10 text-center text-[2rem] font-bold text-slate-100">
           Three steps from data to action.
         </motion.h2>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div className="hidden lg:block">
+          <div className="relative mx-auto max-w-[960px]">
+            <div className="absolute left-6 right-6 top-6 h-px bg-white/6" />
+            <div className="flex items-center justify-between">
+              {howItWorksSteps.map((step, idx) => (
+                <div key={idx} className="relative w-1/3 px-6 text-center">
+                  <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full border border-white/6 bg-[#0D1118] text-xl font-semibold text-indigo-400">{step.step}</div>
+                  <h3 className="text-lg font-semibold text-slate-100">{step.title}</h3>
+                  <p className="mt-2 text-sm text-slate-400">{step.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="lg:hidden mt-6 grid grid-cols-1 gap-4">
           {howItWorksSteps.map((step, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.5, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="min-w-0"
-            >
-              <div className="h-full rounded-2xl border border-white/[0.06] bg-[#0D1118] p-6">
-                <div className="text-xs font-mono uppercase tracking-[0.18em] text-indigo-400">Step {step.step}</div>
-                <h3 className="mt-3 text-xl font-semibold tracking-[-0.03em] text-white">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-400">{step.description}</p>
+            <div key={index} className="rounded-xl border border-white/6 bg-[#0D1118] p-4">
+              <div className="flex items-center gap-4">
+                <div className="h-10 w-10 flex-shrink-0 items-center justify-center rounded-full border border-white/6 bg-[#0D1118] text-indigo-400 font-semibold flex">{step.step}</div>
+                <div>
+                  <h4 className="text-sm font-semibold text-slate-100">{step.title}</h4>
+                  <p className="mt-1 text-sm text-slate-400">{step.description}</p>
+                </div>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

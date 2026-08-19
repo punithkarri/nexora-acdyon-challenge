@@ -23,55 +23,34 @@ export default function Navbar() {
   }, [isSignInOpen]);
 
   return (
-    <nav
-      className={`fixed inset-x-0 top-0 z-50 border-b border-white/5 transition-all duration-300 ${
-        scrolled ? 'bg-[#070A0F]/80 backdrop-blur-xl' : 'bg-transparent'
-      }`}
-      aria-label="Main navigation"
-    >
+    <nav className={`w-full z-50 border-b border-white/5 ${scrolled ? 'bg-[#07090D]/80 backdrop-blur' : 'bg-transparent'}`} aria-label="Main navigation">
       <div className="container">
-        <div className="flex h-20 items-center justify-between gap-4">
+        <div className="flex items-center justify-between gap-6 py-4">
           <a href="#" className="flex-shrink-0 text-lg font-bold tracking-[-0.04em] text-slate-100 sm:text-xl">
             <span className="bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">N</span>
             EXORA
           </a>
-
-          <div className="hidden flex-1 items-center justify-center lg:flex">
+          <div className="hidden lg:flex lg:flex-1 lg:justify-center">
             <div className="flex items-center gap-8 xl:gap-10">
               {navItems.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className="text-sm font-medium text-slate-400 transition-colors hover:text-slate-100"
-                >
+                <a key={item.label} href={item.href} className="text-sm font-medium text-slate-400 transition-colors hover:text-slate-100">
                   {item.label}
                 </a>
               ))}
             </div>
           </div>
 
-          <div className="hidden items-center gap-5 lg:flex">
-            <button
-              onClick={() => setIsSignInOpen(true)}
-              className="text-sm font-medium text-slate-400 transition-colors hover:text-slate-100"
-            >
+          <div className="hidden lg:flex lg:items-center lg:gap-4">
+            <button onClick={() => setIsSignInOpen(true)} className="text-sm font-medium text-slate-400 transition-colors hover:text-slate-100">
               Sign In
             </button>
-            <a
-              href="#product"
-              className="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-indigo-500 to-violet-500 px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
-            >
+            <a href="#cta" className="inline-flex items-center justify-center rounded-md bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] px-4 py-2 text-sm font-semibold text-white shadow-sm">
               Start Building
             </a>
           </div>
 
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-slate-300 transition-colors hover:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 lg:hidden"
-            aria-label={isOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={isOpen}
-          >
-            {isOpen ? <X size={22} /> : <Menu size={22} />}
+          <button onClick={() => setIsOpen(!isOpen)} className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/10 text-slate-300 lg:hidden" aria-label={isOpen ? 'Close menu' : 'Open menu'} aria-expanded={isOpen}>
+            {isOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
