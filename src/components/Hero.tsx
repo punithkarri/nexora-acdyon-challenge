@@ -21,7 +21,7 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative overflow-hidden pb-16 pt-28 sm:pt-32 lg:pb-24 lg:pt-40">
+    <section className="relative overflow-hidden pb-16 pt-32 sm:pt-36 lg:pb-24 lg:pt-44">
       <div
         className="pointer-events-none absolute left-1/2 top-[18%] h-[260px] w-[70%] max-w-[620px] -translate-x-1/2 rounded-full bg-gradient-to-r from-indigo-500/15 to-violet-500/15 blur-[110px]"
         aria-hidden="true"
@@ -45,7 +45,7 @@ export default function Hero() {
 
           <motion.h1
             variants={itemVariants}
-            className="max-w-[820px] text-[2.7rem] font-bold leading-[0.98] tracking-[-0.05em] text-slate-100 sm:text-[3.3rem] lg:text-[4.5rem]"
+            className="max-w-[820px] text-[2.4rem] font-bold leading-[0.98] tracking-[-0.05em] text-slate-100 sm:text-[2.8rem] lg:text-[3.75rem]"
           >
             Turn your data into decisions.
           </motion.h1>
