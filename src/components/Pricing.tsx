@@ -14,7 +14,7 @@ export default function Pricing() {
           <h2 className="text-[2rem] font-bold text-slate-100">Explore NEXORA</h2>
           <p className="mt-4 text-lg text-slate-400">Experience the product concept. This project is a demo — it does not represent an actual subscription or pricing plan.</p>
           <div className="mt-6">
-            <a href="#product" className="inline-flex items-center gap-2 rounded-md bg-[#4F46E5] px-5 py-3 text-sm font-semibold text-white">Explore the Product</a>
+            <a href="#product" className="inline-flex items-center gap-2 rounded-md bg-[#4F46E5] px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90">Explore the Product</a>
           </div>
         </motion.div>
       </div>

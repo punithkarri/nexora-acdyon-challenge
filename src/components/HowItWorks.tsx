@@ -30,7 +30,7 @@ export default function HowItWorks() {
               <div className="flex items-center gap-4">
                 <div className="h-10 w-10 flex-shrink-0 items-center justify-center rounded-full border border-white/6 bg-[#0D1118] text-indigo-400 font-semibold flex">{step.step}</div>
                 <div>
-                  <h4 className="text-sm font-semibold text-slate-100">{step.title}</h4>
+                  <h3 className="text-sm font-semibold text-slate-100">{step.title}</h3>
                   <p className="mt-1 text-sm text-slate-400">{step.description}</p>
                 </div>
               </div>

@@ -14,12 +14,30 @@
   font-family: 'Inter', sans-serif;
   line-height: 1.5;
   font-weight: 400;
-  background: #070A0F;
-  color: #f8fafc;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  /* Spacing scale */
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --space-96: 96px;
+  --space-120: 120px;
+
+  /* Color tokens */
+  --bg: #07090D;
+  --surface: #0D1118;
+  --surface-2: #121823;
+  --muted: #9AA3B2;
+  --text: #F5F7FA;
+  --accent: #4F46E5;
 }
 
 * {
@@ -32,37 +50,19 @@ html {
   scroll-behavior: smooth;
 }
 
-body {
-  min-width: 320px;
-  background-color: #070A0F;
-  color: #f8fafc;
-  overflow-x: hidden;
-}
-
-/* Typography scale and editorial rhythm */
-:root {
-  --space-8: 8px;
-  --space-12: 12px;
-  --space-16: 16px;
-  --space-24: 24px;
-  --space-32: 32px;
-  --space-48: 48px;
-  --space-64: 64px;
-  --space-80: 80px;
-  --space-96: 96px;
-  --space-120: 120px;
-
-  --bg: #07090D;
-  --surface: #0D1118;
-  --surface-2: #121823;
-  --muted: #9AA3B2;
-  --text: #F5F7FA;
-  --accent: #4F46E5; /* electric indigo */
-}
-
 html, body {
   background: var(--bg);
   color: var(--text);
+}
+
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+/* Prevent background scrolling when modal is open */
+body.modal-open {
+  overflow: hidden;
 }
 
 h1 { font-weight: 800; letter-spacing: -0.02em; }
@@ -80,12 +80,11 @@ h2 { font-weight: 700; }
 
 /* Headline scales */
 .hero-heading { font-size: 44px; line-height: 1.02; }
-@media (min-width:1024px) { .hero-heading { font-size: 64px; } }
+@media (min-width: 1024px) { .hero-heading { font-size: 64px; } }
 
 /* Editorial section spacing */
 .section-xxl { padding-top: var(--space-96); padding-bottom: var(--space-96); }
 .section-lg { padding-top: var(--space-64); padding-bottom: var(--space-64); }
-
 
 img,
 svg,
@@ -107,22 +106,16 @@ a {
   min-height: 100vh;
 }
 
-.container {
-  width: min(100%, 1200px);
-  margin-inline: auto;
-  padding-inline: 16px;
+/* Focus visible styles for keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
-@media (min-width: 640px) {
-  .container {
-    padding-inline: 24px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .container {
-    padding-inline: 24px;
-  }
+/* Remove focus outline for mouse clicks */
+:focus:not(:focus-visible) {
+  outline: none;
 }
 
 /* Custom scrollbar */
@@ -131,7 +124,7 @@ a {
 }
 
 ::-webkit-scrollbar-track {
-  background: #070A0F;
+  background: var(--bg);
 }
 
 ::-webkit-scrollbar-thumb {

@@ -1,16 +1,24 @@
 import { motion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 
 export const AIInsights = () => {
   const [query, setQuery] = useState('Why did revenue change this month?');
   const [answer, setAnswer] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const handleAsk = () => {
+    if (timerRef.current) clearTimeout(timerRef.current);
     setLoading(true);
     setAnswer(null);
-    setTimeout(() => {
+    timerRef.current = setTimeout(() => {
       setAnswer('Revenue increased during the selected period, primarily driven by Enterprise segment growth and higher conversion in Q2. Top segment: Enterprise (+24%).');
       setLoading(false);
     }, 600);
@@ -37,10 +45,10 @@ export const AIInsights = () => {
             </div>
 
             <div className="mt-3">
-              <textarea value={query} onChange={(e) => setQuery(e.target.value)} className="w-full rounded-md border border-white/6 bg-[#111722] p-3 text-sm text-slate-100" rows={3} />
+              <textarea value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Ask a question about your data" className="w-full resize-none rounded-md border border-white/6 bg-[#111722] p-3 text-sm text-slate-100 transition-colors focus:border-indigo-500/40" rows={3} />
               <div className="mt-3 flex items-center gap-3">
-                <button onClick={handleAsk} disabled={loading} className="rounded-md bg-[#4F46E5] px-4 py-2 text-sm font-semibold text-white">{loading? 'Thinking…' : 'Ask'}</button>
-                <button onClick={() => { setQuery('Why did revenue change this month?'); setAnswer(null); }} className="rounded-md bg-white/[0.03] px-3 py-2 text-sm text-slate-100">Reset</button>
+                <button onClick={handleAsk} disabled={loading} className="rounded-md bg-[#4F46E5] px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed">{loading ? 'Thinking…' : 'Ask'}</button>
+                <button onClick={() => { setQuery('Why did revenue change this month?'); setAnswer(null); }} className="rounded-md bg-white/[0.03] px-3 py-2 text-sm text-slate-100 transition-colors hover:bg-white/[0.06]">Reset</button>
               </div>
 
               <motion.div initial={{ opacity: 0, height: 0 }} animate={answer ? { opacity: 1, height: 'auto' } : { opacity: 0, height: 0 }} transition={{ duration: 0.28 }} className="mt-4 overflow-hidden">

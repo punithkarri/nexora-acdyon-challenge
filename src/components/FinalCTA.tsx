@@ -13,7 +13,7 @@ export default function FinalCTA() {
           <h2 className="text-[2.4rem] font-bold leading-[1.02] text-slate-100">Your data already has the answer.</h2>
           <p className="mt-4 text-lg text-slate-400">NEXORA helps you find it, understand it, and act on it.</p>
           <div className="mt-8">
-            <a href="#product" className="inline-flex items-center gap-2 rounded-md bg-[#4F46E5] px-6 py-3 text-sm font-semibold text-white">Start Building</a>
+            <a href="#product" className="inline-flex items-center gap-2 rounded-md bg-[#4F46E5] px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90">Start Building</a>
           </div>
         </motion.div>
       </div>

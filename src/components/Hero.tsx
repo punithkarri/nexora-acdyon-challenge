@@ -9,7 +9,12 @@ export default function Hero() {
     <section className="section-xxl">
       <div className="container">
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-          <div className="max-w-[640px]">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="max-w-[640px]"
+          >
             <div className="mb-4 inline-flex items-center gap-3 rounded-md bg-white/[0.02] px-3 py-1.5">
               <Sparkles className="h-4 w-4 text-[#4F46E5]" />
               <span className="text-xs font-medium tracking-[0.14em] text-slate-400 uppercase">AI analytics workspace</span>
@@ -26,12 +31,17 @@ export default function Hero() {
             </p>
 
             <div className="flex flex-wrap gap-3">
-              <a href="#cta" className="inline-flex items-center gap-2 rounded-md bg-[#4F46E5] px-5 py-3 text-sm font-semibold text-white">Start Building</a>
-              <a href="#product" className="inline-flex items-center gap-2 rounded-md border border-white/6 px-4 py-3 text-sm font-medium text-slate-200">Explore Product</a>
+              <a href="#cta" className="inline-flex items-center gap-2 rounded-md bg-[#4F46E5] px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90">Start Building</a>
+              <a href="#product" className="inline-flex items-center gap-2 rounded-md border border-white/6 px-4 py-3 text-sm font-medium text-slate-200 transition-colors hover:border-white/12 hover:text-white">Explore Product</a>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="order-first -mt-6 lg:order-none lg:mt-0">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.25 }}
+            className="order-first -mt-6 lg:order-none lg:mt-0"
+          >
             <div className="mx-auto max-w-sm rounded-xl border border-white/6 bg-[#0D1118] p-5">
               <div className="flex items-center justify-between">
                 <div>
@@ -50,8 +60,8 @@ export default function Hero() {
               </div>
 
               <div className="mt-4 flex items-center justify-between">
-                <button onClick={() => setBriefOpen((s) => !s)} className="rounded-md bg-white/[0.03] px-3 py-2 text-sm font-medium text-slate-100">Explain trend</button>
-                <a href="#product" className="text-sm font-medium text-slate-400">Open Workspace →</a>
+                <button onClick={() => setBriefOpen((s) => !s)} aria-expanded={briefOpen} className="rounded-md bg-white/[0.03] px-3 py-2 text-sm font-medium text-slate-100 transition-colors hover:bg-white/[0.06]">Explain trend</button>
+                <a href="#product" className="text-sm font-medium text-slate-400 transition-colors hover:text-slate-200">Open Workspace →</a>
               </div>
 
               <motion.div initial={{ height: 0, opacity: 0 }} animate={briefOpen ? { height: 'auto', opacity: 1 } : { height: 0, opacity: 0 }} transition={{ duration: 0.28 }} className="mt-3 overflow-hidden">
@@ -60,7 +70,7 @@ export default function Hero() {
                 </div>
               </motion.div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

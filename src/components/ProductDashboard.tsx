@@ -28,6 +28,7 @@ const getActivityIcon = (iconName: string): LucideIcon => {
 
 export default function ProductDashboard() {
   const [insightOpen, setInsightOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState('Analytics');
   const maxValue = Math.max(...chartData.map((d) => d.value));
   const minValue = Math.min(...chartData.map((d) => d.value)) * 0.8;
   const chartWidth = 620;
@@ -59,13 +60,15 @@ export default function ProductDashboard() {
         <nav className="flex-1 space-y-1" aria-label="Dashboard sections">
           {sidebarItems.map((item, idx) => {
             const Icon = iconMap[item.icon] || LayoutDashboard;
+            const isActive = item.label === activeTab;
             return (
               <button
                 key={idx}
+                onClick={() => setActiveTab(item.label)}
                 className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition-colors ${
-                  item.active ? 'bg-white/[0.06] text-white' : 'text-slate-500 hover:text-slate-300'
+                  isActive ? 'bg-white/[0.06] text-white' : 'text-slate-500 hover:text-slate-300'
                 }`}
-                aria-current={item.active ? 'page' : undefined}
+                aria-current={isActive ? 'page' : undefined}
               >
                 <Icon size={18} className="shrink-0" />
                 <span className="truncate">{item.label}</span>
@@ -78,14 +81,14 @@ export default function ProductDashboard() {
       <main className="flex min-w-0 flex-1 flex-col p-4 lg:p-6">
         <div className="mb-5 flex min-w-0 flex-wrap items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            <h2 className="text-sm font-semibold text-slate-200">Analytics Overview</h2>
+            <h2 className="text-sm font-semibold text-slate-200">{activeTab} Overview</h2>
             <span className="whitespace-nowrap rounded border border-white/5 bg-white/5 px-1.5 py-0.5 text-[10px] text-slate-500">
               Sample Data
             </span>
           </div>
           <div className="flex items-center gap-2 whitespace-nowrap rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-400">
             <Calendar size={14} className="shrink-0" />
-            <span>Jan 2025 &mdash; Dec 2025</span>
+            <span>Jan 2025 — Dec 2025</span>
           </div>
         </div>
 
@@ -164,7 +167,8 @@ export default function ProductDashboard() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setInsightOpen((s) => !s)}
-                  className="rounded-md bg-white/[0.03] px-2 py-1 text-xs text-slate-100 hover:bg-white/[0.06]"
+                  aria-expanded={insightOpen}
+                  className="rounded-md bg-white/[0.03] px-2 py-1 text-xs text-slate-100 transition-colors hover:bg-white/[0.06]"
                 >
                   Explain this trend
                 </button>
