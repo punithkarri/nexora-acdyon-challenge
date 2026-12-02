@@ -1,84 +1,72 @@
-# NEXORA
+<div align="center">
 
-**Turn your data into decisions.**
+# ⚡ NEXORA — AI Analytics Workspace
 
-NEXORA is a fictional AI-powered analytics workspace concept — a premium SaaS landing page built as a frontend engineering demonstration. It showcases how teams could transform complex business data into clear insights, intelligent reports, and actionable decisions.
+### *Interactive Data Storytelling & Product Analytics UI*
 
-## Acdyon Technologies Frontend Challenge
+[![Live Demo](https://img.shields.io/badge/🚀%20Live%20Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://nexora-acdyon-challenge.vercel.app/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![CI](https://img.shields.io/github/actions/workflow/status/punithkarri/nexora-acdyon-challenge/ci.yml?style=for-the-badge&label=CI)](https://github.com/punithkarri/nexora-acdyon-challenge/actions)
 
-This project was created for the **Acdyon Technologies Frontend Challenge (Part 2 — The Premium Home Page)**. NEXORA is a concept product designed to demonstrate frontend engineering craft, visual design sensibility, and production-quality code standards. It is not a real product with real users or revenue.
+> A modern analytics product landing page and interactive workspace preview built with **React 19**, **TypeScript**, **Tailwind CSS v4**, and **Framer Motion** — deployed live on Vercel.
 
-## Features
+</div>
 
-- **Responsive premium landing page** — optimized for 390px mobile through 1440px desktop
-- **Interactive product dashboard** — built as real React components with SVG charts, metric cards, sidebar navigation, and AI insight panels
-- **AI insights visualization** — demonstrating how the product would surface data patterns
-- **Feature sections** — with hover micro-interactions and scroll reveal animations
-- **Subtle motion design** — using Framer Motion for entrance animations and hover states
-- **Mobile navigation** — collapsible hamburger menu with smooth transitions
-- **Accessibility considerations** — semantic HTML, ARIA labels, keyboard focus states, color contrast
-- **Easter egg** — Konami code activation (↑↑↓↓←→←→BA)
+---
 
-## Tech Stack
+## 📌 Overview
 
-| Technology | Purpose |
-|---|---|
-| React 19 | UI framework |
-| TypeScript | Type safety |
-| Vite | Build tool and dev server |
-| Tailwind CSS v4 | Utility-first styling |
-| Framer Motion | Animations |
-| Lucide React | Icon library |
+**NEXORA** (`Turn complex data into clear decisions`) is a UI engineering showcase built for the **Acdyon Challenge**, combining motion-driven storytelling with an interactive analytics workspace preview, trend explanation controls, and responsive SaaS visual hierarchy.
 
-## Run Locally
+---
+
+## 📸 Live Preview
+
+![NEXORA AI Analytics Workspace](docs/screenshots/nexora-home.png)
+
+*Live deployment verified at [`nexora-acdyon-challenge.vercel.app`](https://nexora-acdyon-challenge.vercel.app/).*
+
+---
+
+## 🏗️ Tech Stack & Architecture
+
+```mermaid
+flowchart LR
+    Vite["Vite 8 + React 19 + TS"] --> Styles["Tailwind CSS v4"]
+    Vite --> Motion["Framer Motion"]
+    Vite --> Icons["Lucide React Icons"]
+    Vite --> Deploy["Vercel Production Deployment"]
+```
+
+- **Framework:** React `^19.2.8` + TypeScript `~6.0.2` + Vite `^8.2.0`
+- **Styling & Animation:** Tailwind CSS v4 (`@tailwindcss/vite`), Framer Motion (`^13.1.0`), Lucide React
+- **CI:** GitHub Actions `.github/workflows/ci.yml` (`npm ci && npm run build`)
+
+---
+
+## ⚙️ Running Locally
 
 ```bash
+git clone https://github.com/punithkarri/nexora-acdyon-challenge.git
+cd nexora-acdyon-challenge
 npm install
 npm run dev
 ```
 
-The dev server will start at `http://localhost:5173`.
-
-## Production Build
-
+Build and typecheck for production:
 ```bash
 npm run build
 npm run preview
 ```
 
-## Project Structure
+---
 
-```
-src/
-├── components/
-│   ├── Navbar.tsx
-│   ├── Hero.tsx
-│   ├── ProductDashboard.tsx
-│   ├── FeatureSection.tsx
-│   ├── FeatureCard.tsx
-│   ├── AIInsights.tsx
-│   ├── HowItWorks.tsx
-│   ├── FinalCTA.tsx
-│   └── Footer.tsx
-├── data/
-│   └── siteData.ts
-├── hooks/
-│   ├── useScrollReveal.ts
-│   └── useEasterEgg.ts
-├── App.tsx
-├── main.tsx
-└── index.css
-```
+## 👤 Author
 
-## Design Decisions
-
-- **Dark theme with restrained accents** — a deep navy-black background (#070A0F) with indigo/violet accent gradients used sparingly for CTAs and highlights
-- **Real dashboard components** — the product visualization is built with actual React components and SVG charts, not screenshots or images
-- **Data separated from presentation** — all text content, metrics, and configuration live in `siteData.ts` for maintainability
-- **Minimal dependencies** — only essential libraries (React, Tailwind, Framer Motion, Lucide) to keep the bundle lightweight
-
-See [DECISIONS.md](./DECISIONS.md) for a detailed rationale.
-
-## Honesty Statement
-
-All dashboard values (₹12.4M revenue, 7.8% conversion, etc.) and product examples shown in the UI are **demonstration data only**. They are not real company statistics, user metrics, or business claims. NEXORA is a concept product — no real customers, testimonials, partnerships, or user counts are fabricated anywhere on this page.
+**Karri Punith**
+- GitHub: [@punithkarri](https://github.com/punithkarri)
+- Portfolio: [karri-punith.vercel.app](https://karri-punith.vercel.app/)
+- LinkedIn: [linkedin.com/in/karripunith](https://www.linkedin.com/in/karripunith/)
